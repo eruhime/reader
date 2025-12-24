@@ -1,0 +1,707 @@
+/* --- Глобальные переменные и настройки --- */
+.profilePageBackground {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-top: 60px;
+}
+
+.loadingState {}
+
+/* --- Общие классы и утилиты --- */
+.disabledAction {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.emptyMessage {
+  text-align: center;
+  padding: 40px;
+  color: #65676b;
+  font-size: 0.95rem;
+  background: #fafafa;
+  border-radius: 8px;
+  border: 1px dashed #e0e0e0;
+  grid-column: 1 / -1;
+}
+
+/* --- Панель редактирования (верхняя) --- */
+.editPanel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  background-color: #1c1e21;
+  color: #ffffff;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform: translateY(-100%);
+  transition: transform 0.3s ease-in-out;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+
+  &.active {
+    transform: translateY(0);
+  }
+}
+
+.editPanelContainer {
+  width: 100%;
+  max-width: 1100px;
+  padding: 0 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editPanelActions {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.editPanelBtnMain,
+.editPanelBtn,
+.editPanelClose {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s ease;
+}
+
+.editPanelBtnMain {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.editPanelBtn {
+  opacity: 0.8;
+
+  &:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+}
+
+.deleteBtn {
+  color: #ff6b6b;
+}
+
+.editPanelClose {
+  font-size: 1.4rem;
+  opacity: 0.6;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.checkMark {}
+.checkMarkIcon {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.selectedCount {}
+.closeIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+  filter: invert(1);
+}
+
+/* --- Шапка профиля --- */
+.profileHeaderCard {
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.profileHeader {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.profileHeaderLeft {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.profileAvatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  background: #ddd;
+  object-fit: cover;
+}
+
+.profileUsername {
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.settingsButton {
+  padding: 8px 16px;
+  background: #e4e6eb;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease;
+  color: #1c1e21;
+  text-decoration: none;
+
+  &:hover {
+    background: #d8dadf;
+  }
+}
+
+/* --- Навигация (Табы) --- */
+.profileTabsNav {
+  position: relative;
+  border-top: 1px solid #e0e0e0;
+  margin-top: 8px;
+}
+
+.profileTabsList {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+}
+
+.profileTabsListItem {}
+
+.profileTabItem {
+  padding: 14px 24px;
+  background: none;
+  border: none;
+  font-size: 0.95rem;
+  color: #65676b;
+  cursor: pointer;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  text-decoration: none;
+  display: block;
+
+  &:hover {
+    color: #1c1e21;
+  }
+
+  &.active {
+    color: #1c1e21;
+    font-weight: 600;
+  }
+}
+
+.profileTabIndicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #007aff;
+  transition: all 0.3s;
+}
+
+/* --- Основной контент (Wrapper) --- */
+.contentWrapper {
+  display: flex;
+  gap: 12px; /* Уменьшен отступ между сайдбаром и контентом */
+  margin-top: 16px;
+  align-items: flex-start;
+}
+
+/* --- Сайдбар (Левая колонка) --- */
+.contentSidebarCard {
+  width: 220px; /* Уменьшена ширина блока */
+  flex-shrink: 0;
+  padding: 12px; /* Чуть меньше внутренний отступ */
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.sidebarContent {
+  display: none;
+
+  &.active {
+    display: block;
+  }
+}
+
+.sidebarTitle {
+  font-size: 0.85rem;
+  color: #65676b;
+  margin-bottom: 8px; /* Уменьшен отступ снизу */
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding-left: 4px; /* Небольшой отступ для выравнивания */
+}
+
+.sidebarFilterList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebarFilterListItem {
+  margin-bottom: 2px;
+}
+
+/* Кнопки списка (Фильтры) */
+.sidebarFilterItem {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px; /* Уменьшены отступы внутри кнопки */
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-radius: 6px;
+  color: #1c1e21;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+  box-sizing: border-box; /* Чтобы padding не увеличивал ширину и не вылезал */
+
+  &:hover {
+    background: #f2f3f5;
+  }
+
+  &.active {
+    background: #e8f0fe;
+    color: #007aff;
+    font-weight: 500;
+    
+    .filterCount {
+      color: #007aff; /* Подсветка счетчика при активности */
+    }
+  }
+}
+
+.filterName {}
+
+.filterCount {
+  color: #65676b;
+  font-size: 0.85rem;
+}
+
+/* Радио-кнопки в сайдбаре */
+.sidebarRadioList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  
+  li {
+    margin-bottom: 6px;
+  }
+  
+  label {
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #1c1e21;
+    padding: 6px 10px;
+    border-radius: 6px;
+    
+    &:hover {
+      background: #f2f3f5;
+    }
+  }
+  
+  input {
+    accent-color: #007aff;
+  }
+}
+
+/* --- Правая колонка (Контент) --- */
+.profileContentCard {
+  flex-grow: 1;
+  padding: 16px;
+  min-width: 0;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.tabContent {
+  display: none;
+
+  &.active {
+    display: block;
+  }
+}
+
+/* --- Тайтлы (Список) --- */
+.titlesHeaderRow {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.searchInputWrapper {
+  flex-grow: 1;
+  height: 40px;
+  background: #f0f2f5;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+}
+
+.searchInput {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  height: 100%;
+  font-size: 0.95rem;
+}
+
+.editTriggerBtn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  color: #65676b;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f2f3f5;
+    color: #1c1e21;
+  }
+}
+
+.editTriggerIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* Карточки тайтлов */
+.titleCardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  
+  &.editingMode .cardCheckbox {
+    display: block;
+  }
+}
+
+.titleCardImgWrapper {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 2/3;
+  background: #eee;
+}
+
+.titleCardImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.2s ease;
+}
+
+.titleCardInfo {
+  padding: 0;
+  margin-top: 8px;
+}
+
+.titleCardTitle {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1c1e21;
+  text-decoration: none;
+  line-height: 1.3;
+
+  &:hover {
+    color: #007aff;
+  }
+}
+
+.cardCheckbox {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 24px;
+  height: 24px;
+  z-index: 10;
+  display: none;
+  background-color: #007aff;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.selected .titleCardImg {
+  filter: brightness(0.7);
+}
+
+.editCheckboxOverlay {}
+.checked {}
+.unchecked {}
+
+/* --- Коллекции --- */
+.collectionActionsBar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.smallSquareBtn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: #ffffff;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f2f3f5;
+  }
+
+  &.delete {
+    color: #ff3b30;
+    border-color: #ff3b30;
+  }
+}
+
+.actionIcon {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.deleteAction {
+  color: #ff3b30;
+}
+
+.collectionCardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+/* --- Комментарии --- */
+.commentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* --- Отзывы --- */
+.reviewsListWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reviewCardList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reviewsFilterBar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.reviewsFilterBtn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid #e0e0e0;
+  background: #ffffff;
+  cursor: pointer;
+  color: #65676b;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  display: flex;
+  gap: 5px;
+
+  span {
+    font-size: 0.8rem;
+    opacity: 0.8;
+  }
+
+  &:hover {
+    background: #f2f3f5;
+  }
+
+  &.active {
+    background: #e8f0fe;
+    color: #007aff;
+    border-color: transparent;
+    font-weight: 500;
+  }
+}
+
+/* --- История --- */
+.historyGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* --- Модальные окна --- */
+.modalOverlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10000;
+  justify-content: center;
+  align-items: center;
+
+  &.active {
+    display: flex;
+  }
+}
+
+.modalWindow {
+  background: #ffffff;
+  width: 320px;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modalHeader,
+.modalHeaderConfirm {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+
+  h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+}
+
+.modalTitle {}
+.modalTitleConfirm {}
+
+.modalClose {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #65676b;
+  padding: 0;
+
+  &:hover {
+    color: #1c1e21;
+  }
+}
+
+.modalTextConfirm {
+  color: #65676b;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.modalList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.modalListItem {
+  width: 100%;
+
+  &:last-child .modalListBtn {
+    border-bottom: none;
+  }
+}
+
+.modalListBtn {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 1rem;
+  cursor: pointer;
+  color: #1c1e21;
+  border-radius: 6px;
+  margin-bottom: 2px;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #f2f3f5;
+    color: #007aff;
+  }
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.modalBtnCancel,
+.modalBtnDelete {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.modalBtnCancel {
+  background: #f2f3f5;
+  color: #1c1e21;
+}
+
+.modalBtnDelete {
+  background: #ff3b30;
+  color: #ffffff;
+}

@@ -1,0 +1,714 @@
+/* Классы, добавленные для обеспечения, что каждый элемент имеет класс: */
+.loadingState {
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2rem;
+}
+
+.chapterLink {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s;
+    display: block;
+    padding: 8px 0;
+}
+.chapterLink:hover {
+    color: #007bff;
+}
+
+.menuItemText {}
+
+.chapterRow {
+    padding: 5px 0;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    font-size: 14px;
+}
+.chapterRow:hover {
+    background: #f5faff;
+}
+
+.titleRu {
+    font-size: 24px;
+    line-height: 1.2;
+    margin: 0;
+    color: #111;
+}
+
+.iconImg {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.statsPlaceholder {
+    color: #999;
+}
+
+.rTabText {}
+
+.commentTextarea {
+    width: 100%;
+    border: none;
+    resize: none;
+    height: 24px;
+    font-family: sans-serif; /* Наследуем font-family */
+    font-size: 14px;
+    transition: height 0.2s ease;
+    display: block;
+    outline: none;
+    background: transparent;
+}
+/* Переносим глобальные стили для элементов формы: */
+.reviewTitleInput,
+.reviewTextInput {
+    width: 100%;
+    border: none;
+    font-family: sans-serif;
+    outline: none;
+}
+.reviewTextInput {
+    height: 60px; /* Исходное значение */
+    resize: vertical;
+}
+
+/* === ОСНОВНОЙ ЛЭЙАУТ === */
+.pageWrapper {
+    display: flex; /* var(--tp-display-flex) */
+    max-width: 1100px; /* var(--tp-container-width) - скорректировано до разумного размера */
+    margin: 30px auto;
+    padding: 0 15px;
+    gap: 30px;
+    align-items: flex-start;
+    font-family: sans-serif;
+    background: #f5f6f8;
+    color: #333333;
+}
+
+.sidebar {
+    width: 300px; /* var(--tp-sidebar-width) */
+    flex-shrink: 0;
+}
+
+.coverContainer {
+    height: 400px;
+    background: #e0e0e0; /* var(--tp-border) */
+    border-radius: 8px; /* var(--tp-radius) */
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.coverImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block; /* Убираем img */
+    max-width: 100%; /* Убираем img */
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* кнопки */
+.btn {
+    height: 38px;
+    width: 100%;
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.btnRead {
+    background: #007bff; /* var(--tp-accent) */
+    color: #ffffff; /* var(--tp-text-white) */
+    justify-content: center;
+    text-decoration: none;
+}
+
+.iconImg {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+    object-fit: contain; /* Убираем img */
+}
+
+/* компонент статуса */
+.statusBtnGroup {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btnAddStatus {
+    background: #f0f0f0; /* var(--tp-bg-secondary) */
+    color: #333333; /* var(--tp-text-main) */
+    font-size: 14px;
+    font-weight: 600;
+    justify-content: center;
+    border: 1px solid #e0e0e0; /* var(--tp-border) */
+}
+
+.btnAddStatus:hover {
+    background: #f5f5f5; /* var(--tp-bg-hover) */
+}
+
+/* цвета активных статусов (исправлены ссылки на классы) */
+.status-читаю { background-color: #007bff; color: #ffffff; }
+.status-в-планах { background-color: #ffc107; color: #ffffff; }
+.status-брошено { background-color: #dc3545; color: #ffffff; }
+.status-прочитано { background-color: #28a745; color: #ffffff; }
+.status-любимые { background-color: #ff7f50; color: #ffffff; }
+
+/* кнопка удалить */
+.btnRemoveStatus {
+    background: #ff3b30; /* var(--tp-danger) */
+    color: #ffffff; /* var(--tp-text-white) */
+    justify-content: center;
+}
+
+.btnRemoveStatus:hover:not(:disabled) {
+    background: #cc0000; /* var(--tp-danger-hover) */
+}
+
+.btnRemoveStatus[disabled] {
+    opacity: 0.5;
+    cursor: default;
+    background: #aaa;
+}
+
+/* выпадающее меню */
+.dropdownMenu {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    list-style: none;
+    width: 100%;
+    background: #ffffff; /* var(--tp-bg-card) */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    z-index: 100;
+    padding: 5px;
+}
+
+.menuItem {
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    margin: 2px 0;
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    transition: background 0.15s;
+    color: #333333; /* Добавлен цвет, т.к. нет body */
+}
+
+.menuItem:hover {
+    background: #f5f5f5; /* var(--tp-bg-hover) */
+}
+
+/* контент */
+.content {
+    flex-grow: 1;
+}
+
+.titleHeader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    align-items: center;
+}
+
+.titleRu {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.headerLeft {}
+
+.headerRight {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.ratingRow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.starIconImg {
+    width: 30px;
+    height: 30px;
+}
+
+.ratingCount {
+    font-size: 13px;
+    color: #999999; /* var(--tp-text-muted) */
+    font-weight: normal;
+}
+
+.btnRateWide {
+    width: 100%;
+    min-width: 140px;
+    padding: 6px;
+    background: #ffffff; /* var(--tp-bg-card) */
+    border: 1px solid #ccc;
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* белая карточка */
+.whiteCard {
+    background: #ffffff; /* var(--tp-bg-card) */
+    border-radius: 8px; /* var(--tp-radius) */
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* табы */
+.tabs {
+    display: flex;
+    gap: 25px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+
+.tabBtn {
+    background: none;
+    border: none;
+    padding: 10px 0;
+    font-size: 15px;
+    color: #999999; /* var(--tp-text-muted) */
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.tabBtn:hover {
+    color: #333333;
+}
+
+.tabBtn.active {
+    color: #007bff; /* var(--tp-accent) */
+    border-bottom-color: #007bff; /* var(--tp-accent) */
+    font-weight: 600;
+}
+
+.tabContentContainer {}
+
+.tabPane {
+    display: none;
+}
+
+.tabPane.active {
+    display: block;
+}
+
+/* статистика */
+.description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333333;
+    margin-bottom: 25px;
+}
+
+.statsArea {
+    display: flex;
+    gap: 40px;
+}
+
+.statsColumn {
+    flex: 1;
+}
+
+.statsTitle {
+    font-size: 14px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #666666; /* var(--tp-text-sub) */
+}
+
+/* !!! УДАЛЕНЫ .stat-row, .stat-digit, .stat-text, .bar-container, .bar-fill, .stat-val, .color-green и т.д.
+   Так как они относятся к внутренним графикам и не были использованы в JSX, чтобы уменьшить риск конфликтов */
+
+/* главы */
+.chaptersControl {
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+}
+
+.sortBtn {
+    background: none;
+    border: none;
+    color: #666666; /* var(--tp-text-sub) */
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+}
+
+.chaptersList {
+    max-height: 500px;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 0 15px;
+}
+
+/* комментарии */
+.commentWrapper {
+    border: 1px solid #e0e0e0; /* var(--tp-border) */
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    padding: 10px;
+    margin-bottom: 15px;
+    background: #ffffff; /* var(--tp-bg-card) */
+    transition: border-color 0.2s;
+}
+
+.commentWrapper.focused {
+    border-color: #007bff; /* var(--tp-accent) */
+}
+
+.commentWrapper.focused .commentTextarea {
+    height: 80px;
+}
+
+.commentTools {
+    display: none;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.commentWrapper.focused .commentTools {
+    display: flex;
+}
+
+.btnSubmit {
+    background: #007bff; /* var(--tp-accent) */
+    color: #ffffff; /* var(--tp-text-white) */
+    border: none;
+    padding: 5px 15px;
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    cursor: pointer;
+}
+
+.btnCancel {
+    background: none;
+    border: none;
+    color: #999999; /* var(--tp-text-muted) */
+    cursor: pointer;
+}
+
+.greyPlaceholder {
+    height: 80px;
+    background: #f8f9fa; /* var(--tp-bg-placeholder) */
+    border-radius: 6px; /* var(--tp-radius-sm) */
+}
+
+/* отзывы */
+.reviewsHeaderBlock {
+    display: flex;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    padding-top: 10px;
+}
+
+.rTabItem {
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #666666; /* var(--tp-text-sub) */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    transition: background 0.2s;
+}
+
+.rTabItem:hover {
+    background-color: #f5f5f5;
+    color: #000;
+}
+
+.rTabItem.active {
+    background-color: #f0f0f0; /* var(--tp-bg-secondary) */
+    font-weight: 600;
+    color: #000;
+}
+
+.rIcon {
+    width: 16px;
+    height: 16px;
+}
+
+.reviewComposer {
+    border: 1px solid #e0e0e0; /* var(--tp-border) */
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.composerPlaceholder {
+    color: #999999; /* var(--tp-text-light) */
+    cursor: text;
+}
+
+.reviewTitleInput {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #eee;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 5px 0;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.reviewTextInput {
+    width: 100%;
+    border: none;
+    height: 60px;
+    resize: vertical;
+    font-family: sans-serif;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.reviewFooterRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* звезды отзывов */
+.reviewRatingSelect {
+    display: flex;
+    font-size: 20px;
+    cursor: default;
+}
+
+.rStar {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0 1px;
+    cursor: pointer;
+    font-size: 20px;
+    width: 24px;
+    height: 24px;
+    line-height: 1;
+    transition: color 0.15s;
+    color: #ccc; /* var(--tp-star-inactive) */
+}
+
+.rStar::before {
+    content: "★";
+    display: block;
+}
+
+.rStar.active,
+.rStar:hover {
+    color: #ffc107; /* var(--tp-star-active) */
+}
+
+.reviewActionsRight {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.paramDropdownWrapper {
+    position: relative;
+}
+
+.btnParams {
+    background: #eee;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.paramsMenu {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    background: #ffffff; /* var(--tp-bg-card) */
+    border: 1px solid #e0e0e0; /* var(--tp-border) */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    width: 120px;
+    margin-bottom: 5px;
+}
+
+.pItem {
+    padding: 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.pItem:hover {
+    background: #f5f5f5;
+}
+
+.btnPublish {
+    background: #28a745; /* var(--tp-success) */
+    color: #ffffff; /* var(--tp-text-white) */
+    border: none;
+    padding: 6px 15px;
+    border-radius: 6px; /* var(--tp-radius-sm) */
+    cursor: pointer;
+}
+
+/* попап */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* var(--tp-bg-overlay) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.popupBox {
+    background: #ffffff; /* var(--tp-bg-card) */
+    width: 400px;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.popupHead {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.popupTitle {
+    font-weight: bold;
+}
+
+.popupClose {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.popupColorBlock {
+    height: 60px;
+    background: #eee;
+    border-radius: 8px; /* var(--tp-radius) */
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.circleNumber {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #333;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.starsRow {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 20px;
+    cursor: default;
+}
+
+.pStar {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    font-size: 28px;
+    width: 32px;
+    height: 32px;
+    line-height: 1;
+    color: #ccc; /* var(--tp-star-inactive) */
+    transition: color 0.15s;
+}
+
+.pStar::before {
+    content: "★";
+    display: block;
+}
+
+.pStar.active {
+    color: #ffc107; /* var(--tp-star-active) */
+}
+
+.popupFooter {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btnPopOk {
+    background: #007bff; /* var(--tp-accent) */
+    color: #ffffff; /* var(--tp-text-white) */
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px; /* var(--tp-radius-sm) */
+}
+
+.btnPopCancel {
+    background: #eee;
+    padding: 8px 20px;
+    border: none;
+    border-radius: 6px; /* var(--tp-radius-sm) */
+}
+
+/* Цветовые классы рейтинга */
+.highRating {
+    background-color: #28a745;
+}
+
+.midRating {
+    background-color: #ffc107;
+}
+
+.lowRating {
+    background-color: #dc3545;
+}
+
+.defaultRating {
+    background-color: #6c757d;
+}

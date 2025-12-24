@@ -1,0 +1,516 @@
+/* addtitle.module.scss */
+
+/* --- ПЕРЕМЕННЫЕ --- */
+$primary: #2563eb;
+$primary-hover: #1d4ed8;
+$danger: #dc2626;
+$border-color: #e5e7eb;
+$border-dashed: #800020;
+$text-main: #1f2937;
+$text-light: #6b7280;
+$bg-input: #f9fafb;
+$bg-body: #f3f4f6;
+
+/* --- LAYOUT --- */
+.pageWrapper {
+  background-color: $bg-body;
+  min-height: 100vh;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  box-sizing: border-box;
+}
+
+.contentContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.mainLayout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.leftColumn {
+  flex: 3;
+  width: 100%;
+  min-width: 0;
+}
+
+.rightSidebar {
+  flex: 1.2;
+  width: 100%;
+  min-width: 350px;
+}
+
+/* --- АККОРДЕОН --- */
+.accordionWrapper {
+  background: #ffffff;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid $border-color;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.accordionHeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 25px;
+  background: #ffffff;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: $text-main;
+  transition: background 0.2s;
+  box-sizing: border-box;
+}
+
+.accordionHeader:hover {
+  background: $bg-input;
+}
+
+.accordionBody {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.accordionContentBox {
+  padding: 25px;
+  border-top: 1px solid $border-color;
+  box-sizing: border-box;
+}
+
+/* --- ФОРМЫ --- */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inputLabel {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #4b5563;
+}
+
+.textInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: $bg-input;
+  color: $text-main;
+  box-sizing: border-box;
+  transition: border 0.2s;
+}
+
+.textInput:focus {
+  outline: none;
+  border-color: $primary;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.selectInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: $bg-input;
+  color: $text-main;
+  box-sizing: border-box;
+  transition: border 0.2s;
+}
+
+.selectInput:focus {
+  outline: none;
+  border-color: $primary;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.textAreaInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  background: $bg-input;
+  color: $text-main;
+  box-sizing: border-box;
+  transition: border 0.2s;
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+.textAreaInput:focus {
+  outline: none;
+  border-color: $primary;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* --- СОЗДАНИЕ ИСТОРИИ --- */
+.storyCreationGrid {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.storyInputsColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.storyCoverColumn {
+  flex-shrink: 0;
+  width: 150px;
+}
+
+.coverUploadContainer {
+  width: 150px;
+  height: 210px;
+  border: 2px dashed $border-dashed;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: #ffffff;
+  transition: background 0.2s;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.coverUploadContainer:hover {
+  background: #fff5f5;
+}
+
+.fileInputHidden {
+  display: none;
+}
+
+.uploadPlusIcon {
+  font-size: 3rem;
+  color: $border-dashed;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.coverImagePreview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- ГЛАВЫ --- */
+.searchButton {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  border-radius: 6px;
+  color: $text-light;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.searchButton:hover {
+  border-color: $primary;
+  color: $primary;
+}
+
+.selectedTitleBox {
+  margin-bottom: 20px;
+  padding: 15px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.selectedTitleText {
+  color: #0369a1;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.changeTitleBtn {
+  background: none;
+  border: none;
+  color: $primary;
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+}
+
+.chapterItemBlock {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  box-sizing: border-box;
+}
+
+.chapterRowGrid {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.smallNumberInput {
+  width: 100%;
+}
+
+/* --- ИМПОРТ --- */
+.importSectionWrapper {
+  margin-top: 25px;
+  border-top: 2px dashed #e5e7eb;
+  padding-top: 25px;
+}
+
+.importOptionsGrid {
+  display: flex;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.importOptionBox {
+  flex: 1;
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  border-radius: 8px;
+  background: $bg-input;
+  box-sizing: border-box;
+}
+
+.folderSelectArea {
+  border: 2px dashed $primary;
+  padding: 25px;
+  text-align: center;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #ffffff;
+  color: $primary;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: all 0.2s;
+  box-sizing: border-box;
+}
+
+.folderSelectArea:hover {
+  background: #eff6ff;
+}
+
+.folderLabelText {
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- КНОПКИ --- */
+.actionButtonPrimary {
+  width: 100%;
+  padding: 14px;
+  background: $primary;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.2s;
+  box-sizing: border-box;
+}
+
+.actionButtonPrimary:hover {
+  background: $primary-hover;
+}
+
+.addButtonDashed {
+  background: #ffffff;
+  border: 2px dashed #9ca3af;
+  color: #4b5563;
+  width: 100%;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.addButtonDashed:hover {
+  border-color: $primary;
+  color: $primary;
+  background: #eff6ff;
+}
+
+/* --- САЙДБАР --- */
+.sidebarWrapper {
+  background: #ffffff;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 20px;
+  height: fit-content;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  box-sizing: border-box;
+}
+
+.sidebarHeaderTitle {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+  color: $text-main;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+  font-weight: 700;
+}
+
+.cardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.titleCard {
+  display: flex;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 10px;
+  transition: all 0.2s;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.titleCard:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border-color: $primary;
+}
+
+.cardCover {
+  width: 70px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #eee;
+  flex-shrink: 0;
+}
+
+.cardInfo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100px;
+}
+
+.cardTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: $text-main;
+  margin: 0;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardCategory {
+  font-size: 0.8rem;
+  color: $text-light;
+  margin-top: 2px;
+}
+
+/* Кнопки статуса - раздельные классы */
+.statusToggleButton {
+  margin-top: auto;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  width: fit-content;
+  transition: all 0.2s;
+}
+
+.statusOngoing {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.statusOngoing:hover {
+  background: #bfdbfe;
+}
+
+.statusFinished {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.statusFinished:hover {
+  background: #a7f3d0;
+}
+
+/* Кнопка удаления - раздельные классы */
+.deleteCardButton {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: $danger;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.deleteCardButton:hover {
+  background: $danger;
+  color: #ffffff;
+  border-color: $danger;
+}
+
+.deleteIcon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}

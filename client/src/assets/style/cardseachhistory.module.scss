@@ -1,0 +1,43 @@
+.historyCard {
+    max-width: 600px;
+    height: 100px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px 5px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: inherit;
+}
+
+.historyCardImg {
+    width: 70px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: #eee;
+    flex-shrink: 0;
+}
+
+.historyCardInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.historyCardTitle {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #1c1e21;
+    margin: 0;
+}
+
+.historyCardChapter,
+.historyCardTime,
+.historyCardCategory,
+.historyCardStatus {
+    font-size: 0.85rem;
+    color: #65676b;
+}

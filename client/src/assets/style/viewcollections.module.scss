@@ -1,0 +1,668 @@
+/* Дополнительные классы для обеспечения, что каждый элемент имеет класс: */
+.loadingState {
+    text-align: center;
+    padding: 50px;
+    font-size: 1.2rem;
+}
+
+.chapterLink {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s;
+    display: block;
+    padding: 8px 0;
+}
+.chapterLink:hover {
+    color: #007bff;
+}
+
+.menuItemText {}
+
+.chapterRow {
+    padding: 5px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.titleRu {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0;
+    color: #111;
+}
+
+.iconImg {
+    width: 20px;
+    height: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.statsPlaceholder {
+    color: #999;
+}
+
+.rTabText {}
+
+
+/* === ОСНОВНОЙ ЛЭЙАУТ === */
+.pageWrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.sidebar {
+    width: 300px;
+    flex-shrink: 0;
+}
+
+.content {
+    flex-grow: 1;
+    max-width: 800px;
+}
+
+/* === ОБЛОЖКА И РЕЙТИНГ === */
+.coverContainer {
+    width: 100%;
+    position: relative;
+    padding-top: 140%;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.coverImage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* === КНОПКИ ДЕЙСТВИЙ (САЙДБАР) === */
+.actions {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn {
+    text-align: center;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    border: none;
+}
+
+.btnRead {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.btnRead:hover {
+    background-color: #0056b3;
+}
+
+.statusBtnGroup {
+    position: relative;
+}
+
+.btnAddStatus {
+    background-color: #e9ecef;
+    color: #333;
+    width: 100%;
+}
+
+.btnAddStatus:hover {
+    background-color: #dee2e6;
+}
+
+.btnRemoveStatus {
+    background-color: transparent;
+    color: #ff3b30;
+    font-size: 13px;
+    padding: 5px 0;
+}
+
+.btnRemoveStatus:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.dropdownMenu {
+    position: absolute;
+    z-index: 10;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    list-style: none;
+    padding: 5px 0;
+    margin: 0;
+}
+
+.menuItem {
+    padding: 8px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 14px;
+    color: #333;
+}
+
+.menuItem:hover {
+    background-color: #f0f0f0;
+}
+
+/* === ЗАГОЛОВОК ТАЙТЛА === */
+.titleHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.headerLeft {}
+
+.headerRight {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.ratingRow {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #555;
+    font-size: 14px;
+}
+
+.starIconImg {
+    width: 18px;
+    height: 18px;
+}
+
+.ratingNum {
+    font-weight: 700;
+    color: #000;
+    font-size: 16px;
+}
+
+.ratingCount {
+    color: #999;
+}
+
+.btnRateWide {
+    background-color: #e9ecef;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+.btnRateWide:hover {
+    background-color: #dee2e6;
+}
+
+/* === ТАБЫ === */
+.whiteCard {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+}
+
+.tabs {
+    display: flex;
+    gap: 15px;
+    border-bottom: 1px solid #e0e0e0;
+    margin-bottom: 20px;
+}
+
+.tabBtn {
+    background: none;
+    border: none;
+    padding: 10px 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tabBtn:hover {
+    color: #000;
+}
+
+.tabBtn.active {
+    color: #000;
+    font-weight: 600;
+}
+
+.tabBtn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #007bff;
+}
+
+.tabContentContainer {}
+
+.tabPane {
+    /* стили для активной вкладки */
+}
+
+/* === ВКЛАДКА "О ТАЙТЛЕ" === */
+.description {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.statsArea {
+    display: flex;
+    gap: 20px;
+}
+
+.statsColumn {
+    flex: 1;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.statsTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #555;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+/* === ВКЛАДКА "ГЛАВЫ" === */
+.chaptersControl {
+    margin-bottom: 20px;
+}
+
+.sortBtn {
+    background: #f0f0f0;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #333;
+}
+
+.chaptersList {
+    max-height: 500px;
+    overflow-y: auto;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    padding: 0 15px;
+}
+
+/* === ВКЛАДКА "КОММЕНТАРИИ" === */
+.commentWrapper {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.commentInput {
+    width: 100%;
+    min-height: 80px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    resize: vertical;
+    font-size: 15px;
+}
+
+.commentTools {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btnSubmit {
+    background-color: #28a745;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    font-weight: 600;
+}
+
+.btnCancel {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 8px 15px;
+}
+
+.greyPlaceholder {
+    background-color: #f8f9fa;
+    height: 200px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+}
+
+/* === ВКЛАДКА "ОТЗЫВЫ" === */
+.reviewsHeaderBlock {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.rTabItem {
+    background: #f0f0f0;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #333;
+}
+
+.rTabItem.active {
+    background: #e8f0fe;
+    color: #007bff;
+    font-weight: 600;
+}
+
+.rIcon {
+    width: 14px;
+    height: 14px;
+}
+
+.reviewComposer {
+    margin-bottom: 30px;
+}
+
+.composerPlaceholder {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 15px;
+    color: #999;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.composerExpanded {
+    border: 1px solid #007bff;
+    border-radius: 4px;
+    padding: 15px;
+}
+
+.reviewTitleInput {
+    width: 100%;
+    padding: 8px 0;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.reviewTextInput {
+    width: 100%;
+    min-height: 100px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.reviewFooterRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reviewRatingSelect {
+    display: flex;
+    gap: 5px;
+}
+
+.rStar {
+    width: 24px;
+    height: 24px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.3;
+    background-image: url('/assets/img/svg/star_rate_3.svg');
+    background-size: cover;
+}
+
+.rStar.active {
+    opacity: 1;
+}
+
+.reviewActionsRight {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.paramDropdownWrapper {
+    position: relative;
+}
+
+.btnParams {
+    background: #f0f0f0;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.paramsMenu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    padding: 5px 0;
+    z-index: 20;
+}
+
+.pItem {
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.pItem:hover {
+    background: #f0f0f0;
+}
+
+.btnPublish {
+    background-color: #007bff;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+/* === ПОПАП ОЦЕНКИ === */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popupBox {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    padding: 20px;
+}
+
+.popupHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.popupTitle {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.popupClose {
+    background: none;
+    border: none;
+    font-size: 18px;
+    color: #999;
+    cursor: pointer;
+}
+
+.popupColorBlock {
+    height: 100px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.circleNumber {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.starsRow {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.pStar {
+    width: 24px;
+    height: 24px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.3;
+    background-image: url('/assets/img/svg/star_rate_3.svg');
+    background-size: cover;
+}
+
+.pStar.active {
+    opacity: 1;
+}
+
+.popupFooter {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btnPopCancel {
+    background: #f0f0f0;
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+}
+
+.btnPopOk {
+    background-color: #007bff;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
+
+/* Цветовые классы рейтинга */
+.highRating {
+    background-color: #28a745;
+}
+
+.midRating {
+    background-color: #ffc107;
+}
+
+.lowRating {
+    background-color: #dc3545;
+}
+
+.defaultRating {
+    background-color: #6c757d;
+}
